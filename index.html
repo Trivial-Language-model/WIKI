@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>百科事典リンククイズ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark" aria-hidden="true">W<span></span></div>
+      <h1>百科事典リンククイズ</h1>
+      <p>Wikipediaは概要から、ピクシブ百科事典は記事全体から、リンクを当ててみよう。</p>
+    </header>
+
+    <section class="card" aria-label="記事の読み込み">
+      <form id="load-form" novalidate>
+        <label for="article-url">記事URL（Wikipedia・ピクシブ百科事典）</label>
+        <div class="input-row">
+          <input id="article-url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://ja.wikipedia.org/wiki/…">
+          <button type="submit" class="primary">読み込み <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <p id="status" role="status" hidden></p>
+      <div id="pixiv-import" hidden>
+        <p id="pixiv-import-help">「元の記事を開く」から記事を表示し、ブラウザの「名前を付けて保存」でHTML形式で保存してください。</p>
+        <label for="pixiv-file">保存した記事のHTML</label>
+        <input id="pixiv-file" type="file" accept=".html,.htm,text/html" aria-describedby="pixiv-import-help">
+      </div>
+    </section>
+
+    <section class="card quiz" aria-labelledby="quiz-title">
+      <div class="quiz-header">
+        <div>
+          <h2 id="quiz-title">リンク一覧</h2>
+          <p class="counts" role="status">
+            <span>総数 <strong id="total">0</strong></span>
+            <span>開示済み <strong id="revealed">0</strong></span>
+          </p>
+        </div>
+        <a id="original" target="_blank" rel="noopener noreferrer" hidden>元の記事を開く <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="controls">
+        <button type="button" id="reveal-all" disabled>全開示</button>
+        <button type="button" id="hide-all" disabled>全黒塗り</button>
+        <button type="button" id="shuffle" disabled>シャッフル</button>
+      </div>
+      <ul id="answers" aria-label="抽出されたリンク"></ul>
+      <p id="empty">記事を読み込むと、ここに黒塗りのリンクが表示されます。</p>
+    </section>
+  </main>
+</body>
+</html>
